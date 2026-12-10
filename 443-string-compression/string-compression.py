@@ -1,18 +1,21 @@
-
 class Solution(object):
     def compress(self, chars):
-        i = 0
+        """
+        :type chars: List[str]
+        :rtype: int
+        """
         write = 0
+        i = 0
 
         while i < len(chars):
-            current = chars[i]
+            char = chars[i]
             count = 0
 
-            while i < len(chars) and chars[i] == current:
-                count += 1
+            while i < len(chars) and chars[i] == char:
                 i += 1
+                count += 1
 
-            chars[write] = current
+            chars[write] = char
             write += 1
 
             if count > 1:
