@@ -1,6 +1,5 @@
 class Solution(object):
     def addStrings(self, num1, num2):
-        
         i = len(num1) - 1
         j = len(num2) - 1
 
