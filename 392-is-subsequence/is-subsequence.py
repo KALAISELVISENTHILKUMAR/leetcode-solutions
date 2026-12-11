@@ -6,8 +6,10 @@ class Solution(object):
         :rtype: bool
         """
         i,j=0,0
-        while i<len(s) and j<len(t):
+        l1=len(s)
+        l2=len(t)
+        while i<l1 and j<l2:
             if s[i]==t[j]:
                 i+=1
             j+=1
-        return i==len(s)
+        return i==l1
