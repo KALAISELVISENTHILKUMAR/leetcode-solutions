@@ -1,33 +1,15 @@
-class Solution(object):
-    def maxVowels(self, s, k):
-        """
-        :type s: str
-        :type k: int
-        :rtype: int
-        """
-        vowels = set("aeiou")
-
-        count = 0
-
-        # Calculate vowels in the first window
+class Solution:
+    def maxVowels(self, s: str, k: int) -> int:
+        v="aeiou"
+        c=0
         for i in range(k):
-            if s[i] in vowels:
-                count += 1
-
-        m = count
-
-        # Slide the window
-        for i in range(k, len(s)):
-
-            # Remove outgoing character
-            if s[i-k] in vowels:
-                count -= 1
-
-            # Add incoming character
-            if s[i] in vowels:
-                count += 1
-
-            # Update maximum
-            m = max(m, count)
-
+            if s[i] in v:
+                c+=1
+        m=c
+        for i in range(k,len(s)):
+            if s[i-k] in v:
+                c-=1
+            if s[i] in v:
+                c+=1
+            m=max(m,c)
         return m
