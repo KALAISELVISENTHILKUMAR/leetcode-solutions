@@ -1,14 +1,10 @@
-class Solution(object):
-    def maxOperations(self, nums, k):
-        """
-        :type nums: List[int]
-        :type k: int
-        :rtype: int
-        """
+class Solution:
+    def maxOperations(self, nums: List[int], k: int) -> int:
         nums.sort()
+        op=0
         l=0
         r=len(nums)-1
-        op=0
+        total=0
         while l<r:
             total=nums[l]+nums[r]
             if total==k:
