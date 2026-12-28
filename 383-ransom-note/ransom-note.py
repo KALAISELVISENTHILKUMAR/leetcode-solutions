@@ -6,5 +6,8 @@ class Solution:
         for x in ransomNote:
             if freq.get(x,0)==0:
                 return False
-            freq[x]-=1
+            else:
+                freq[x]-=1
         return True
+
+        
